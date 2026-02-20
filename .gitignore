@@ -6,8 +6,7 @@ build/
 .eggs/
 *.egg
 
-# Outputs from reproductions
-**/outputs/
+# Large binary data files
 *.npz
 
 # Environment

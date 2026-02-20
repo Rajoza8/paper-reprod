@@ -1,0 +1,62 @@
+{
+  "paper_title": "Ordinary Least Squares Linear Regression",
+  "paper_authors": [
+    "Carl Friedrich Gauss",
+    "Adrien-Marie Legendre"
+  ],
+  "success": true,
+  "total_duration_seconds": 2.6343536376953125,
+  "metric_comparisons": [
+    {
+      "name": "r2_score",
+      "expected": 0.95,
+      "actual": 0.9956881930351167,
+      "tolerance": 0.1,
+      "within_tolerance": true,
+      "delta": 0.04568819303511673,
+      "delta_pct": 0.04809283477380709
+    },
+    {
+      "name": "mse",
+      "expected": 0.25,
+      "actual": 0.23345655019774486,
+      "tolerance": 0.5,
+      "within_tolerance": true,
+      "delta": -0.01654344980225514,
+      "delta_pct": 0.06617379920902056
+    }
+  ],
+  "steps_summary": [
+    {
+      "name": "generate_data",
+      "status": "success",
+      "duration": "0.2s",
+      "metrics": {
+        "n_samples": 200,
+        "n_features": 1
+      },
+      "error": null
+    },
+    {
+      "name": "train_model",
+      "status": "success",
+      "duration": "2.5s",
+      "metrics": {
+        "coef": 2.4960964465912507,
+        "intercept": 1.033082808436668
+      },
+      "error": null
+    },
+    {
+      "name": "evaluate",
+      "status": "success",
+      "duration": "0.0s",
+      "metrics": {
+        "r2_score": 0.9956881930351167,
+        "mse": 0.23345655019774486
+      },
+      "error": null
+    }
+  ],
+  "notes": []
+}

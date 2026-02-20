@@ -1,0 +1,45 @@
+{
+  "reproduction_name": "Ordinary Least Squares Linear Regression",
+  "success": true,
+  "total_duration_seconds": 2.6343536376953125,
+  "final_metrics": {
+    "n_samples": 200,
+    "n_features": 1,
+    "coef": 2.4960964465912507,
+    "intercept": 1.033082808436668,
+    "r2_score": 0.9956881930351167,
+    "mse": 0.23345655019774486
+  },
+  "steps": [
+    {
+      "name": "generate_data",
+      "status": "success",
+      "duration_seconds": 0.17586731910705566,
+      "metrics": {
+        "n_samples": 200,
+        "n_features": 1
+      },
+      "error": null
+    },
+    {
+      "name": "train_model",
+      "status": "success",
+      "duration_seconds": 2.455827474594116,
+      "metrics": {
+        "coef": 2.4960964465912507,
+        "intercept": 1.033082808436668
+      },
+      "error": null
+    },
+    {
+      "name": "evaluate",
+      "status": "success",
+      "duration_seconds": 0.0017695426940917969,
+      "metrics": {
+        "r2_score": 0.9956881930351167,
+        "mse": 0.23345655019774486
+      },
+      "error": null
+    }
+  ]
+}
