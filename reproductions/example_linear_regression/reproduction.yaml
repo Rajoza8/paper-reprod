@@ -1,0 +1,58 @@
+paper:
+  title: "Ordinary Least Squares Linear Regression"
+  authors: ["Carl Friedrich Gauss", "Adrien-Marie Legendre"]
+  year: 1805
+  url: "https://en.wikipedia.org/wiki/Ordinary_least_squares"
+  abstract: >
+    A demonstration reproduction showing OLS linear regression on a synthetic
+    dataset.  This serves as a template for creating your own reproductions.
+
+environment:
+  python_version: "3.10"
+  pip_packages:
+    - numpy
+    - scikit-learn
+  gpu_required: false
+
+datasets:
+  - name: synthetic_linear
+    source: local
+    path: data/
+    preprocessing:
+      n_samples: 200
+      noise_std: 0.5
+
+training:
+  seed: 42
+  epochs: 1
+  learning_rate: 0.01
+
+steps:
+  - name: generate_data
+    type: function
+    function: "train:generate_data"
+    args:
+      n_samples: 200
+      noise_std: 0.5
+
+  - name: train_model
+    type: function
+    function: "train:train_model"
+    depends_on: [generate_data]
+
+  - name: evaluate
+    type: function
+    function: "train:evaluate_model"
+    depends_on: [train_model]
+
+expected_metrics:
+  - name: r2_score
+    expected: 0.95
+    tolerance: 0.10
+    higher_is_better: true
+  - name: mse
+    expected: 0.25
+    tolerance: 0.50
+    higher_is_better: false
+
+output_dir: outputs
